@@ -83,19 +83,18 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="/login"
+            href="/auth/signin"
             className="rounded-xl px-3.5 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
           >
             Sign In
           </Link>
 
-          <Button
-            as={Link}
-            href="/register"
-            className="h-10 rounded-xl bg-gradient-to-r from-[#5B54F5] to-[#7C5CFA] px-5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition hover:brightness-110"
+          <Link
+            href="/auth/signup"
+            className=" px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B54F5] to-[#7C5CFA] px-5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition hover:brightness-110"
           >
             Get Started
-          </Button>
+          </Link>
         </div>
 
         {/* Mobile Glass Hamburger */}
@@ -155,7 +154,7 @@ export function Navbar() {
               <div className="grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-4">
                 <Button
                   as={Link}
-                  href="/login"
+                  href="/auth/signin"
                   variant="bordered"
                   onClick={() => setMobileOpen(false)}
                   className="h-10 rounded-xl border-white/15 bg-white/[0.03] text-sm font-medium text-white"
@@ -164,7 +163,7 @@ export function Navbar() {
                 </Button>
                 <Button
                   as={Link}
-                  href="/register"
+                  href="/auth/signup"
                   onClick={() => setMobileOpen(false)}
                   className="h-10 rounded-xl bg-gradient-to-r from-[#5B54F5] to-[#7C5CFA] text-sm font-semibold text-white"
                 >

@@ -190,38 +190,65 @@ export default function SignInPage() {
           </div>
         </motion.div>
 
-        {/* =================================================================
-            RIGHT: GLASSMORPHISM PLATFORM TELEMETRY SHOWCASE
-        ================================================================== */}
+       {/* RIGHT: COMPACT GLASS TRUST CARD */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="hidden lg:col-span-6 lg:block"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-gradient-to-b from-[#131522]/80 to-[#0B0C12]/90 p-9 shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
+          <div className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-[#0F1017]/75 p-9 shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-12 top-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-400/70 to-transparent"
+              className="pointer-events-none absolute -top-16 right-0 h-56 w-56 rounded-full bg-indigo-500/20 blur-[80px]"
             />
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="h-5 w-5 text-indigo-400" />
-              <span className="text-sm font-medium text-zinc-300">
-                Secure & Encrypted
-              </span>
-            </div>
-            <ArrowRight className="absolute right-4 top-4 h-3.5 w-3.5 text-zinc-400" />
-            <div className="mt-6 flex items-center gap-3">
-              <Briefcase className="h-5 w-5 text-indigo-400" />
-              <span className="text-sm font-medium text-zinc-300">
-                Professional Job Search
-              </span>
-            </div>
-            <div className="mt-6 flex items-center gap-3">
-              <CircleCheck className="h-5 w-5 text-indigo-400" />
-              <span className="text-sm font-medium text-zinc-300">
-                Easy Application Process
-              </span>
+
+            <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+              Built for modern careers
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              Everything you need to discover verified opportunities and manage
+              your applications in one workspace.
+            </p>
+
+            <div className="mt-7 space-y-3.5">
+              {[
+                {
+                  label: "Secure & Encrypted",
+                  desc: "Enterprise-grade protection for your profile and resume data.",
+                  icon: ShieldCheck,
+                },
+                {
+                  label: "Professional Job Search",
+                  desc: "Curated roles with transparent salary bands and remote filters.",
+                  icon: Briefcase,
+                },
+                {
+                  label: "Easy Application Process",
+                  desc: "Apply in one click and track every interview stage live.",
+                  icon: CircleCheck,
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-indigo-400/25 bg-indigo-500/15 text-indigo-400">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold text-white">
+                        {item.label}
+                      </div>
+                      <div className="mt-0.5 text-xs text-zinc-400">
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </motion.div>
