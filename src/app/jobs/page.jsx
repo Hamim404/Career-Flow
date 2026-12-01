@@ -60,42 +60,118 @@ const CATEGORIES = [
 ];
 
 // Expand featured jobs with 2 extra roles for a fuller directory grid
-const ALL_BROWSE_JOBS = [
-  ...FEATURED_JOBS,
-  {
-    id: "job-07",
-    title: "Staff Security & Cloud Engineer",
-    company: "VaultGuard Systems",
-    companyInitials: "VG",
-    accentColor: "#14B8A6",
-    summary:
-      "Design zero-trust identity architecture, automated threat detection, and SOC2/ISO compliance tooling.",
-    location: "Toronto, Canada",
-    workMode: "Remote",
-    jobType: "Full-time",
-    category: "Infrastructure",
-    salary: "$175K – $215K/yr",
-    postedAt: "3d ago",
-    tags: ["Zero Trust", "Go", "AWS IAM"],
-  },
-  {
-    id: "job-08",
-    title: "Senior Design Systems Engineer",
-    company: "Kinetix UI",
-    companyInitials: "KU",
-    accentColor: "#A855F7",
-    summary:
-      "Build accessible, motion-first React component primitives used by 80,000+ frontend developers worldwide.",
-    location: "Remote, Global",
-    workMode: "Remote",
-    jobType: "Full-time",
-    category: "Design",
-    salary: "$155K – $190K/yr",
-    postedAt: "4d ago",
-    tags: ["React", "Tailwind", "A11y"],
-  },
-];
+const ALL_BROWSE_JOBS = [...FEATURED_JOBS];
+const FilterPanelContent = () => (
+  <div className="space-y-6">
+    {/* Job Type */}
+    <div>
+      <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+        Job Type
+      </h3>
+      <div className="mt-3 space-y-2">
+        {JOB_TYPES.map((type, idx) => (
+          <label
+            key={type}
+            className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1 text-sm text-zinc-400 transition hover:bg-white/[0.04] hover:text-zinc-200"
+          >
+            <span className="inline-flex items-center gap-2.5">
+              <input
+                type="checkbox"
+                defaultChecked={idx === 0 || idx === 3}
+                className="h-4 w-4 rounded border-white/15 bg-white/5 accent-indigo-500"
+              />
+              <span>{type}</span>
+            </span>
+            <span className="text-xs text-zinc-600 tabular-nums">
+              {18 - idx * 3}
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
 
+    <div className="h-[1px] bg-white/[0.07]" />
+
+    {/* Experience Level */}
+    <div>
+      <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+        Experience Level
+      </h3>
+      <div className="mt-3 space-y-2">
+        {EXPERIENCE_LEVELS.map((level, idx) => (
+          <label
+            key={level}
+            className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1 text-sm text-zinc-400 transition hover:bg-white/[0.04] hover:text-zinc-200"
+          >
+            <input
+              type="checkbox"
+              defaultChecked={idx === 2}
+              className="h-4 w-4 rounded border-white/15 bg-white/5 accent-indigo-500"
+            />
+            <span>{level}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <div className="h-[1px] bg-white/[0.07]" />
+
+    {/* Minimum Salary Range Visual */}
+    <div>
+      <div className="flex items-center justify-between">
+        <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+          Minimum Salary
+        </h3>
+        <span className="text-xs font-semibold text-indigo-400 tabular-nums">
+          $120K+/yr
+        </span>
+      </div>
+      <input
+        type="range"
+        min={50}
+        max={250}
+        defaultValue={120}
+        className="mt-3 w-full cursor-pointer accent-indigo-500"
+      />
+      <div className="mt-1 flex justify-between text-[11px] text-zinc-500 tabular-nums">
+        <span>$50K</span>
+        <span>$150K</span>
+        <span>$250K+</span>
+      </div>
+    </div>
+
+    <div className="h-[1px] bg-white/[0.07]" />
+
+    {/* Category */}
+    <div>
+      <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+        Department
+      </h3>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {CATEGORIES.map((cat, idx) => (
+          <button
+            key={cat}
+            type="button"
+            className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              idx < 2
+                ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-300"
+                : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <Button
+      type="button"
+      className="h-10 w-full rounded-xl border border-white/10 bg-white/[0.04] text-xs font-semibold text-zinc-300 transition hover:bg-white/[0.08] hover:text-white"
+    >
+      Reset All Filters
+    </Button>
+  </div>
+);
 export default function BrowseJobsPage() {
   const [activePill, setActivePill] = useState("All Roles");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -106,118 +182,6 @@ export default function BrowseJobsPage() {
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
-
-  const FilterPanelContent = () => (
-    <div className="space-y-6">
-      {/* Job Type */}
-      <div>
-        <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
-          Job Type
-        </h3>
-        <div className="mt-3 space-y-2">
-          {JOB_TYPES.map((type, idx) => (
-            <label
-              key={type}
-              className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1 text-sm text-zinc-400 transition hover:bg-white/[0.04] hover:text-zinc-200"
-            >
-              <span className="inline-flex items-center gap-2.5">
-                <input
-                  type="checkbox"
-                  defaultChecked={idx === 0 || idx === 3}
-                  className="h-4 w-4 rounded border-white/15 bg-white/5 accent-indigo-500"
-                />
-                <span>{type}</span>
-              </span>
-              <span className="text-xs text-zinc-600 tabular-nums">
-                {18 - idx * 3}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div className="h-[1px] bg-white/[0.07]" />
-
-      {/* Experience Level */}
-      <div>
-        <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
-          Experience Level
-        </h3>
-        <div className="mt-3 space-y-2">
-          {EXPERIENCE_LEVELS.map((level, idx) => (
-            <label
-              key={level}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1 text-sm text-zinc-400 transition hover:bg-white/[0.04] hover:text-zinc-200"
-            >
-              <input
-                type="checkbox"
-                defaultChecked={idx === 2}
-                className="h-4 w-4 rounded border-white/15 bg-white/5 accent-indigo-500"
-              />
-              <span>{level}</span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div className="h-[1px] bg-white/[0.07]" />
-
-      {/* Minimum Salary Range Visual */}
-      <div>
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
-            Minimum Salary
-          </h3>
-          <span className="text-xs font-semibold text-indigo-400 tabular-nums">
-            $120K+/yr
-          </span>
-        </div>
-        <input
-          type="range"
-          min={50}
-          max={250}
-          defaultValue={120}
-          className="mt-3 w-full cursor-pointer accent-indigo-500"
-        />
-        <div className="mt-1 flex justify-between text-[11px] text-zinc-500 tabular-nums">
-          <span>$50K</span>
-          <span>$150K</span>
-          <span>$250K+</span>
-        </div>
-      </div>
-
-      <div className="h-[1px] bg-white/[0.07]" />
-
-      {/* Category */}
-      <div>
-        <h3 className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
-          Department
-        </h3>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {CATEGORIES.map((cat, idx) => (
-            <button
-              key={cat}
-              type="button"
-              className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-                idx < 2
-                  ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-300"
-                  : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <Button
-        type="button"
-        className="h-10 w-full rounded-xl border border-white/10 bg-white/[0.04] text-xs font-semibold text-zinc-300 transition hover:bg-white/[0.08] hover:text-white"
-      >
-        Reset All Filters
-      </Button>
-    </div>
-  );
 
   return (
     <div className="relative -mt-[84px] min-h-screen bg-[#07070A] pt-32 pb-24 text-white">
@@ -442,7 +406,7 @@ export default function BrowseJobsPage() {
             {/* Pagination Bar */}
             <div className="mt-10 flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#0F1017]/80 px-5 py-3.5 backdrop-blur-xl">
               <span className="text-xs text-zinc-400">
-                Showing <span className="font-semibold text-white">1–8</span> of{" "}
+                Showing <span className="font-semibold text-white">1–6</span> of{" "}
                 <span className="font-semibold text-white">1,482</span> roles
               </span>
 

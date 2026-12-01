@@ -264,7 +264,8 @@ export const PRICING_PLANS = {
       badge: "Most Popular",
       monthlyPrice: 49,
       yearlyPrice: 37,
-      tagline: "Scale your engineering and product teams with structured tracking.",
+      tagline:
+        "Scale your engineering and product teams with structured tracking.",
       featured: true,
       icon: "chartBar",
       features: [
@@ -281,7 +282,8 @@ export const PRICING_PLANS = {
       badge: "High-Volume Hiring",
       monthlyPrice: 149,
       yearlyPrice: 112,
-      tagline: "Complete talent acquisition suite for fast-scaling organizations.",
+      tagline:
+        "Complete talent acquisition suite for fast-scaling organizations.",
       featured: false,
       icon: "thunderbolt",
       features: [

@@ -7,6 +7,7 @@ import { Button } from "@heroui/react";
 import { Bars, Xmark, ArrowRight, LayoutCellsLarge } from "@gravity-ui/icons";
 import { motion, AnimatePresence } from "framer-motion";
 import { CareerFlowLogo } from "@/components/shared/CareerFlowLogo";
+import { useSession } from "@/lib/auth-client";
 
 const NAV_LINKS = [
   { label: "Browse Jobs", href: "/jobs" },
@@ -15,6 +16,11 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const { data, isPending } = useSession();
+  const user = data?.user;
+
+  // Inside handleSubmit after !error:
+  console.log(user);
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
