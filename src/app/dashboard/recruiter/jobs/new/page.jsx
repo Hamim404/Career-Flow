@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,7 +14,7 @@ import {
   Xmark,
 } from "@gravity-ui/icons";
 import { FadeInUp } from "@/components/motion/MotionPrimitives";
-import { newJobPost } from "@/lib/actions";
+import { getRecruiterCompanies, newJobPost } from "@/lib/actions";
 
 const JOB_TYPES = ["Full-time", "Part-time", "Internship"];
 
@@ -49,6 +49,36 @@ function SectionTitle({ children }) {
 const Req = () => <span className="text-indigo-400">*</span>;
 
 export default function RecruiterPostJobPage() {
+  const [companyName, setCompanyName] = useState("Loading"); // Placeholder company name
+  const [companyId, setCompanyId] = useState(null); // Placeholder company ID
+  useEffect(() => {
+    let active = true;
+
+    const fetchCompanyName = async () => {
+      try {
+        const result = await getRecruiterCompanies();
+        if (!active) return;
+
+        setCompanyName(
+          result?.success && result.data?.name
+            ? result.data.name
+            : "No Company Found",
+        );
+        setCompanyId(
+          result?.success && result.data?._id ? result.data._id : null,
+        );
+      } catch (error) {
+        console.error("Error fetching company name:", error);
+        if (active) setCompanyName("Error Loading Company");
+      }
+    };
+
+    fetchCompanyName();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [jobType, setJobType] = useState("Full-time");
   const [isRemote, setIsRemote] = useState(false);
   const [skills, setSkills] = useState([]);
@@ -71,8 +101,9 @@ export default function RecruiterPostJobPage() {
       jobType,
       isRemote,
       skills,
+      companyId,
+      companyName,
     };
-    console.log("New Job Data:", newJob); // Log the new job data for debugging
     newJobPost(newJob);
   };
 
@@ -136,7 +167,7 @@ export default function RecruiterPostJobPage() {
                 <div className="flex h-11 items-center justify-between rounded-xl border border-white/10 bg-[#151722]/70 px-4 text-sm text-zinc-300">
                   <div className="flex items-center gap-2.5">
                     <Factory className="h-4 w-4 text-indigo-400" />
-                    <span>Vercelis Cloud</span>
+                    <span>{companyName}</span>
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400">
                     <CircleCheck className="h-3.5 w-3.5" /> Verified

@@ -21,6 +21,8 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { CareerFlowLogo } from "@/components/shared/CareerFlowLogo";
 
+
+
 const ROLE_CONFIGS = {
   recruiter: {
     user: {
@@ -28,13 +30,34 @@ const ROLE_CONFIGS = {
       initials: "AS",
       roleLabel: "Recruiter",
       planBadge: "Growth Plan",
+
     },
     links: [
-      { label: "Dashboard", href: "/dashboard/recruiter", icon: LayoutCellsLarge },
-      { label: "Add Job", href: "/dashboard/recruiter/jobs/new", icon: CirclePlus },
-      { label: "Manage Jobs", href: "/dashboard/recruiter/jobs", icon: Briefcase },
-      { label: "My Company", href: "/dashboard/recruiter/company", icon: Factory },
-      { label: "Billing & Plans", href: "/dashboard/recruiter/billing", icon: CreditCard },
+      {
+        label: "Dashboard",
+        href: "/dashboard/recruiter",
+        icon: LayoutCellsLarge,
+      },
+      {
+        label: "Add Job",
+        href: "/dashboard/recruiter/jobs/new",
+        icon: CirclePlus,
+      },
+      {
+        label: "Manage Jobs",
+        href: "/dashboard/recruiter/jobs",
+        icon: Briefcase,
+      },
+      {
+        label: "My Company",
+        href: "/dashboard/recruiter/company",
+        icon: Factory,
+      },
+      {
+        label: "Billing & Plans",
+        href: "/dashboard/recruiter/billing",
+        icon: CreditCard,
+      },
       { label: "Settings", href: "/dashboard/recruiter/settings", icon: Gear },
     ],
   },
@@ -49,8 +72,16 @@ const ROLE_CONFIGS = {
       { label: "Dashboard", href: "/dashboard/seeker", icon: LayoutCellsLarge },
       { label: "Browse Jobs", href: "/dashboard/seeker/jobs", icon: Briefcase },
       { label: "Saved Jobs", href: "/dashboard/seeker/saved", icon: Bookmark },
-      { label: "My Applications", href: "/dashboard/seeker/applications", icon: FileText },
-      { label: "Subscription", href: "/dashboard/seeker/billing", icon: CreditCard },
+      {
+        label: "My Applications",
+        href: "/dashboard/seeker/applications",
+        icon: FileText,
+      },
+      {
+        label: "Subscription",
+        href: "/dashboard/seeker/billing",
+        icon: CreditCard,
+      },
       { label: "Settings", href: "/dashboard/seeker/settings", icon: Gear },
     ],
   },
@@ -66,7 +97,11 @@ const ROLE_CONFIGS = {
       { label: "Users", href: "/dashboard/admin/users", icon: Persons },
       { label: "Companies", href: "/dashboard/admin/companies", icon: Factory },
       { label: "All Jobs", href: "/dashboard/admin/jobs", icon: Briefcase },
-      { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
+      {
+        label: "Payments",
+        href: "/dashboard/admin/payments",
+        icon: CreditCard,
+      },
       { label: "Settings", href: "/dashboard/admin/settings", icon: Gear },
     ],
   },
@@ -91,7 +126,9 @@ function SidebarContent({ pathname, currentRole, config, onNavigate }) {
               <div className="truncate text-sm font-semibold text-white">
                 {config.user.name}
               </div>
-              <div className="text-xs text-zinc-400">{config.user.roleLabel}</div>
+              <div className="text-xs text-zinc-400">
+                {config.user.roleLabel}
+              </div>
             </div>
           </div>
 
@@ -147,7 +184,11 @@ function SidebarContent({ pathname, currentRole, config, onNavigate }) {
           <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/[0.08] bg-[#12131B] p-1 text-[11px] font-semibold">
             {[
               { key: "seeker", label: "Seeker", href: "/dashboard/seeker" },
-              { key: "recruiter", label: "Recruiter", href: "/dashboard/recruiter/jobs/new" },
+              {
+                key: "recruiter",
+                label: "Recruiter",
+                href: "/dashboard/recruiter/jobs/new",
+              },
               { key: "admin", label: "Admin", href: "/dashboard/admin" },
             ].map((tab) => (
               <Link
