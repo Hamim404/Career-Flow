@@ -201,7 +201,7 @@ function Actions({ job, onToggle, onDelete }) {
 
 export default function RecruiterJobs({
   jobs = [],
-  plan = { name: "Free", limit: 5 },
+  plan = { name: "Free", limit: 3 },
 }) {
   const router = useRouter();
   const [filter, setFilter] = useState("all");

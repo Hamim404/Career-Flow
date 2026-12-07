@@ -65,7 +65,9 @@ export default function SignUpPage() {
     const formData = new FormData(e.target);
     const userData = Object.fromEntries(formData.entries());
     userData.role = selectedRole;
-
+    const plan =
+      selectedRole === "seeker" ? "seeker-starter" : "recruiter-starter";
+    userData.plan = plan;
     const { error } = await authClient.signUp.email({
       ...userData,
       callbackURL: "/",
@@ -98,6 +100,7 @@ export default function SignUpPage() {
       );
     }, 1200);
   };
+
   return (
     <>
       <GlassToast toast={toast} onClose={() => setToast(null)} />

@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { Button } from "@heroui/react";
 import {
   Target,
   Rocket,
@@ -347,18 +345,19 @@ export default function PricingPage() {
 
                 {/* Action CTA */}
                 <div className="mt-8 pt-4">
-                  <Button
-                    as={Link}
-                    href={ctaHref}
-                    className={`flex h-11 w-full items-center justify-between rounded-xl px-5 text-sm font-semibold transition ${
-                      plan.featured
-                        ? "bg-white text-zinc-950 shadow-[0_0_25px_rgba(255,255,255,0.2)] hover:bg-zinc-200"
-                        : "border border-white/12 bg-white/[0.05] text-white hover:border-indigo-400/40 hover:bg-white/[0.1]"
-                    }`}
-                  >
-                    <span>{plan.ctaText}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
+                  <form action="/api/checkout_sessions" method="POST">
+                    <input type="hidden" name="pricing_id" value={plan.id} />
+                    <section>
+                      <button
+                        type="submit"
+                        role="link"
+                        className={`flex h-11 w-full items-center justify-between rounded-xl px-5 text-sm font-semibold transition cursor-pointer bg-white text-zinc-950 shadow-[0_0_25px_rgba(255,255,255,0.2)] hover:bg-zinc-200`}
+                      >
+                        <span>{plan.ctaText}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </section>
+                  </form>
                 </div>
               </motion.div>
             );
